@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.min.js"
+        integrity="sha256-AlTido85uXPlSyyaZNsjJXeCs07eSv3r43kyCVc8ChI=" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js"
+        integrity="sha512-6BTOlkauINO65nLhXhthZMtepgJSghyimIalb+crKRPhvhmsCdnIuGcVbR5/aQY2A+260iC1OPy1oCdB6pSSwQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="querys.js"></script>
+    <title> Ping Pong space Desarrollado por Jonh Andrade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-image: url('./img/Fondo.espacio.png');
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* --- DEFINICIÓN DE LA ANIMACIÓN ROJA --- */
+        @keyframes pulsoEnergiaRoja {
+            0% {
+                box-shadow: 0 0 10px #ff0000, 0 0 20px #ff3300, 0 0 30px #ffffff;
+                transform: scale(1);
+            }
+
+            50% {
+                box-shadow: 0 0 20px #ff0000, 0 0 40px #ff4500, 0 0 50px #fff0f0;
+                transform: scale(1.05);
+            }
+
+            100% {
+                box-shadow: 0 0 10px #ff0000, 0 0 20px #ff3300, 0 0 30px #ffffff;
+                transform: scale(1);
+            }
+        }
+
+        .bola {
+            width: 50px;
+            height: 50px;
+            position: absolute;
+            border-radius: 50%;
+
+            background-color: #ffffff;
+
+            animation: pulsoEnergiaRoja 1s ease-in-out infinite;
+
+            border: 2px solid #ffcccb;
+        }
+
+        #pala {
+            width: 30px;
+            height: 200px;
+            background: linear-gradient(to right, #00d2ff, #3a7bd5);
+            position: fixed;
+            top: 50%;
+
+            border-radius: 15px;
+            /* EFECTO LÁSER: Sombra brillante azulada */
+            box-shadow:
+                0 0 20px #00d2ff,
+                0 0 40px #3a7bd5,
+                0 0 60px #00d2ff;
+
+            border: 2px solid #ffffff;
+        }
+
+
+        #marcador-hud {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.936);
+            border: 2px solid #ff0000;
+            padding: 10px 30px;
+            border-radius: 10px;
+            color: white;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            font-size: 24px;
+            box-shadow: 0 0 15px #ff0000;
+            z-index: 10;
+        }
+
+        #puntos {
+            color: #ff0000;
+            text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+            font-size: 30px;
+        }
+
+        #game-over-screen {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #1a0000, #330000);
+            border: 4px solid #ff0000;
+            padding: 40px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+            z-index: 20;
+            color: white;
+            font-family: sans-serif;
+            min-width: 300px;
+        }
+
+        #game-over-screen h2 {
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .numero-rojo {
+            color: #ff3333;
+            font-size: 40px;
+            font-weight: bold;
+            text-shadow: 0 0 15px #ff0000, 0 0 30px #ff0000;
+            display: block;
+            margin: 10px 0;
+        }
+
+        #btn-reinicio {
+            background-color: #ff0000;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 0 10px #ff0000;
+            transition: transform 0.2s;
+        }
+
+        #btn-reinicio:hover {
+            transform: scale(1.1);
+            background-color: #ff3333;
+        }
+
+        .button {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 10px 20px;
+            background-color: rgb(0, 123, 255);
+            color: white;
+            font-size: 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bola"></div>
+
+    <div id="pala"></div>
+
+    <div id="marcador-hud">
+        VIDAS: <span id="vidas">3</span> | SCORE: <span id="puntos">0</span>
+    </div>
+
+    <div id="game-over-screen" style="display: none;">
+        <h2>¡NAVE DESTRUIDA!</h2>
+        <p>Puntuación Final: <span id="puntos-final" class="numero-rojo">0</span></p>
+        <p>Récord Actual: <span id="record-actual" class="numero-rojo">0</span></p>
+        <button id="btn-reinicio">Reiniciar Misión</button>
+    </div>
+</body>
+
+</html>
